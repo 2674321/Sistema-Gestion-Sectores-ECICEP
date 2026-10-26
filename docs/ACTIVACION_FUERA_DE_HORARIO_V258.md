@@ -34,7 +34,7 @@ inequívoco destinado a ECICEP, adoptar su ID. Si no existe, crear manualmente u
 Form vacío llamado `Captura ECICEP`, sin añadir campos ni publicar su URL. Guardar
 solo su ID como `GOOGLE_FORM_ID`; el instalador construirá el schema.
 
-Generar una clave de operador de al menos 20 caracteres, guardarla en el gestor
+Generar una clave de operador de al menos 10 caracteres, guardarla en el gestor
 seguro del operador, calcular SHA-256 localmente y añadir **solo el hash** a
 `ECICEP_OPERATOR_SECRET_SHA256`. No registrar plaintext ni commitear hash:
 

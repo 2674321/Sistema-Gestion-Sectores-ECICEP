@@ -9,8 +9,8 @@ const c = h.c;
 assert.equal(c.WebApp_operadorIniciar('cualquiera').codigo, 'OPERADOR_NO_CONFIGURADO');
 
 // Configuración: solo hash, mínimo de largo.
-assert.equal(c.WebApp_operadorConfigurarClave_('corta').codigo, 'CLAVE_OPERADOR_CORTA');
-const clave = 'clave-operador-segura-2026';
+assert.equal(c.WebApp_operadorConfigurarClave_('123456789').codigo, 'CLAVE_OPERADOR_CORTA');
+const clave = 'clave-0123';
 assert.equal(c.WebApp_operadorConfigurarClave_(clave).ok, true);
 assert.equal(h.props.get('ECICEP_OPERATOR_SECRET_SHA256'), sha256Hex(clave));
 assert.equal(JSON.stringify([...h.props.values()]).includes(clave), false, 'nunca se guarda el plaintext');

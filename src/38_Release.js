@@ -140,10 +140,10 @@ function UI_activacionCerrarVentana_() {
 
 function UI_operadorConfigurarClaveActivacion_() {
   var v = Operacion_ventanaActivacionAbierta_(); if (!v.ok) return v;
-  var ui = _UI_get_(), p = ui.prompt('Clave de operador', 'Ingrese una clave de al menos 20 caracteres:', ui.ButtonSet.OK_CANCEL);
+  var ui = _UI_get_(), p = ui.prompt('Clave de operador', 'Ingrese una clave de al menos 10 caracteres:', ui.ButtonSet.OK_CANCEL);
   if (p.getSelectedButton() !== ui.Button.OK) return { ok: false, motivo: 'CANCELADO' };
   var clave = String(p.getResponseText() || '');
-  if (clave.length < 20) { clave = ''; return { ok: false, motivo: 'CLAVE_OPERADOR_CORTA' }; }
+  if (clave.length < 10) { clave = ''; return { ok: false, motivo: 'CLAVE_OPERADOR_CORTA' }; }
   var conf = ui.alert('Confirmar clave', 'La clave se guardará como hash y no podrá recuperarse. ¿Continuar?', ui.ButtonSet.YES_NO);
   if (conf !== ui.Button.YES) { clave = ''; return { ok: false, motivo: 'CANCELADO' }; }
   var r = WebApp_operadorConfigurarClave_(clave); clave = '';

@@ -66,13 +66,13 @@ function WebApp_operadorConfigurado_() {
 }
 
 /**
- * Configura la clave de operador: persiste SOLO el hash. Mínimo 20 caracteres.
+ * Configura la clave de operador: persiste SOLO el hash. Mínimo 10 caracteres.
  * No se ejecuta contra producción en la tarea v255; queda disponible para el
  * paso de activación autorizado. Nunca registra la clave.
  */
 function WebApp_operadorConfigurarClave_(clave) {
   clave = String(clave == null ? '' : clave);
-  if (clave.length < 20) return { ok: false, codigo: 'CLAVE_OPERADOR_CORTA', motivo: 'La clave debe tener al menos 20 caracteres.' };
+  if (clave.length < 10) return { ok: false, codigo: 'CLAVE_OPERADOR_CORTA', motivo: 'La clave debe tener al menos 10 caracteres.' };
   try {
     PropertiesService.getScriptProperties().setProperty(WEBAPP_OPERATOR_SECRET_PROP_, WebApp_operadorHash_(clave));
     return { ok: true };
