@@ -12,7 +12,7 @@ const readSrc = f => readFileSync(new URL('../src/' + f.replace('src/',''), impo
 function hojaFake(vals) {
   const set = (r,c,v)=>{while(vals.length<r)vals.push([]);const row=vals[r-1];while(row.length<c)row.push('');row[c-1]=v};
   return {
-    get val(){return vals}, getName:()=>vals.__nombre||'', getLastRow:()=>vals.length,
+    get val(){return vals}, getName:()=>vals.__nombre||'', getLastRow:()=>vals.length, getMaxRows:()=>vals.length,
     getLastColumn:()=>vals.reduce((m,r)=>Math.max(m,r.length),0),
     getRange:(a,b,c,d)=>{
       if(typeof a==='number'){const nr=c??1,nc=d??1;const mk={getValues:()=>Array.from({length:nr},(_,i)=>Array.from({length:nc},(_,j)=>(vals[a-1+i]||[])[b-1+j]??'')),setValues:av=>av.forEach((row,i)=>row.forEach((v,j)=>set(a+i,b+j,v))),setValue:v=>set(a,b,v)};return mk;}
